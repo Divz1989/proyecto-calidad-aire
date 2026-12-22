@@ -1,0 +1,7 @@
+$schema: https://azuremlschemas.azureedge.net/latest/schedule.schema.json
+name: calidad-aire-diario
+display_name: Calidad del aire, una vez al día
+trigger:
+  type: cron
+  expression: "20 9 * * *"   # 09:20 UTC. Para cada hora: "20 * * * *" (gasta más crédito)
+create_job: ./pipeline.yml

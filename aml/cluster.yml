@@ -1,0 +1,9 @@
+$schema: https://azuremlschemas.azureedge.net/latest/amlCompute.schema.json
+name: cluster-aire
+type: amlcompute
+size: Standard_DS2_v2               # 2 núcleos; si no tienes cuota, cambia el tamaño aquí
+min_instances: 0                    # 0 = se apaga cuando no hay trabajo
+max_instances: 1
+idle_time_before_scale_down: 120    # segundos
+identity:
+  type: system_assigned             # el clúster entra a los datos con su propia identidad

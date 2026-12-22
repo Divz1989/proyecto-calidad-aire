@@ -1,0 +1,14 @@
+name: calidad-aire
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - pip
+  - pip:
+      - pandas>=2.2
+      - pyarrow>=16
+      - scikit-learn>=1.5
+      - psycopg[binary]>=3.2
+      - adlfs>=2024.7
+      - azure-identity>=1.17
+      - azure-keyvault-secrets>=4.8

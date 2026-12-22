@@ -1,0 +1,37 @@
+# Plantilla: infra/02_aml.sh reemplaza los valores entre __ y crea aml/pipeline.yml
+$schema: https://azuremlschemas.azureedge.net/latest/pipelineJob.schema.json
+type: pipeline
+display_name: calidad-aire-raw-a-gold
+experiment_name: calidad-aire
+settings:
+  default_compute: azureml:cluster-aire
+  force_rerun: true        # sin esto AML reutilizaría el resultado anterior y no leería datos nuevos
+
+jobs:
+  silver:
+    type: command
+    code: ../src
+    command: python silver.py --marca ${{outputs.listo}}
+    environment: azureml:calidad-aire@latest
+    environment_variables:
+      KEY_VAULT_URL: "__KEY_VAULT_URL__"
+      STORAGE_ACCOUNT: "__STORAGE_ACCOUNT__"
+    identity:
+      type: managed
+    outputs:
+      listo:
+        type: uri_folder
+
+  gold:
+    type: command
+    code: ../src
+    command: python gold.py --espera ${{inputs.silver_listo}}
+    environment: azureml:calidad-aire@latest
+    environment_variables:
+      STORAGE_ACCOUNT: "__STORAGE_ACCOUNT__"
+    identity:
+      type: managed
+    inputs:
+      silver_listo:        # conecta los pasos: gold parte cuando silver termina
+        type: uri_folder
+        path: ${{parent.jobs.silver.outputs.listo}}

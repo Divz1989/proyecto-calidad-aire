@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+.env
+local.settings.json
+datos/
+infra/salida.env
+aml/pipeline.yml
+.python_packages/
