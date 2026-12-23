@@ -71,10 +71,13 @@ def agrupar(df):
     nombres, usados = {}, {}
     for i, grupo in enumerate(orden):
         c = centros.loc[grupo]
-        if c.max() < 0.3:      # ningún contaminante sobresale
+        if i == len(orden) - 1:   # el promedio más alto entre todos los contaminantes
+            nombre = "Mayor contaminación general"
+        elif c.max() < 0.3:       # ningún contaminante sobresale
             nombre = "Más limpio" if i == 0 else "Intermedio"
         else:
             nombre = f"Alto {NOMBRES[c.idxmax()]}"
+
         usados[nombre] = usados.get(nombre, 0) + 1
         nombres[grupo] = nombre if usados[nombre] == 1 else f"{nombre} ({usados[nombre]})"
     df["grupo"] = pd.Series(elegido, index=df.index).map(nombres)
